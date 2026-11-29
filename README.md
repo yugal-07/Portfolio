@@ -1,6 +1,6 @@
 # Yugal Sunil Patil — Portfolio
 
-A small static portfolio built with plain HTML, CSS, and JavaScript.
+A portfolio built with plain HTML, CSS, and JavaScript.
 ## Run locally
 
 From this folder, start a local server:
