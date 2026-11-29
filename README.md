@@ -6,8 +6,8 @@ A small static portfolio built with plain HTML, CSS, and JavaScript.
 From this folder, start a local server:
 
 ```bash
-python3 -m http.server 8000
+python3 -m http.server 8123
 ```
 
-Open [http://localhost:8000](http://localhost:8000) in a browser.
+Open [http://localhost:8123](http://localhost:8123) in a browser.
 
