@@ -9,5 +9,11 @@ From this folder, start a local server:
 python3 -m http.server 8123
 ```
 
-Open [http://localhost:8123](http://localhost:8123) in a browser.
+Open [http://localhost:8000](http://localhost:8000) in a browser.
+
+Check the 3D fallback guards with:
+
+```bash
+node test/fallback.mjs
+```
 
