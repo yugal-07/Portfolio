@@ -16,4 +16,3 @@ python3 -m http.server 8123
 ```
 
 Open [http://localhost:8123](http://localhost:8123) in a browser.
-```
