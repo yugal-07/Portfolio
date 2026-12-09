@@ -1,0 +1,120 @@
+@font-face {
+  font-family: "Caveat";
+  src: url("../assets/sketch/fonts/caveat.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Patrick Hand";
+  src: url("../assets/sketch/fonts/patrick-hand.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* Loaded after the tablero inline styles: same selectors, later wins. */
+:root {
+  color-scheme: dark;
+  --paper: #171512;
+  --ivory: #24211B;
+  --ink: #EDE6D6;
+  --red-ink: #DE7A80;
+  --red-wash: #3E2325;
+  --serif: "Patrick Hand", "Segoe Print", "Bradley Hand", Georgia, serif;
+}
+
+html:has(.tablero),
+html body:has(.tablero) {
+  background: var(--paper);
+}
+
+body.tejido {
+  background-color: var(--paper);
+  background-image: url("../assets/sketch/paper-grain.webp");
+  background-repeat: repeat;
+  background-size: 384px 384px;
+  background-blend-mode: multiply;
+  color: var(--ink);
+  font-family: var(--serif);
+}
+
+.tablero {
+  --negro: var(--paper);
+  --blanco: var(--ink);
+  color: var(--ink);
+}
+
+#rotulo .cuerpo,
+#rotulo .lista,
+#articulo {
+  color: var(--ink);
+  font-family: var(--serif);
+}
+
+#articulo h1,
+#articulo h2,
+#articulo h3,
+#articulo h4 {
+  font-family: "Caveat", "Segoe Print", "Bradley Hand", Georgia, serif;
+  font-weight: 700;
+}
+
+#articulo a {
+  color: var(--red-ink);
+  text-decoration-color: var(--red-ink);
+}
+
+#rotulo .lista a {
+  color: var(--ink);
+  text-decoration-color: var(--red-ink);
+}
+
+#piezas button {
+  background: var(--ivory);
+  border: 1.5px solid var(--ink);
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  color: var(--ink);
+  font-family: var(--serif);
+}
+
+body.tejido a:focus-visible,
+body.tejido button:focus-visible,
+#rotulo :focus-visible,
+#piezas :focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--red-wash);
+}
+
+/* No-WebGL fallback: the plain sections, in the same hand */
+html:not(.tablero-vivo) .tablero {
+  color: var(--ink);
+}
+
+html:not(.tablero-vivo) .secciones h2 {
+  font-family: "Caveat", "Segoe Print", "Bradley Hand", Georgia, serif;
+  font-size: 2.25rem;
+  font-weight: 700;
+}
+
+.secciones a {
+  color: var(--red-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (forced-colors: active) {
+  body.tejido {
+    background-image: none;
+  }
+
+  body.tejido a:focus-visible,
+  body.tejido button:focus-visible {
+    outline-color: Highlight;
+  }
+}
