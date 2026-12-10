@@ -1,2 +1,499 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Yugal Sunil Patil is a second-year BTech Computer Science student building thoughtful software and interactive systems."><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"><title>Yugal Sunil Patil — student &amp; builder</title><link rel="icon" type="image/svg+xml" href="../assets/sketch/favicon.svg"><link rel="stylesheet" href="../_astro/BaseLayout.Dgnv3QDf.css"><style>.tablero{--negro:#171a19;--blanco:#e8e7e2;color:var(--blanco)}html:not(.tablero-vivo) .tablero{box-sizing:content-box;max-width:680px;margin:0 auto;padding:48px 20px 96px}html:not(.tablero-vivo) .tablero :is(#c,#hud,#piezas,#rotulo>:not(#articulo),#articulo:not([data-ruta]),.volver){display:none}html:not(.tablero-vivo) .secciones h2{margin:48px 0 12px;font-size:28px}html.tablero-vivo .secciones{display:none}html:has(.tablero),html body:has(.tablero){background:#171a19}html.tablero-vivo,html.tablero-vivo body{overscroll-behavior:none;height:100%;overflow:hidden}#c{width:100vw;height:100dvh;cursor:pointer;display:block}#hud{pointer-events:none;position:fixed;top:0;left:0}.tablero-vivo #rotulo{pointer-events:none;line-height:0;position:fixed;top:0;left:0}#rotulo>canvas{clip-path:inset(0 100% 0 0);display:block}#rotulo .cuerpo{font:400 27px/1.6 var(--serif);color:var(--blanco);margin:14px 0 0}#rotulo .cuerpo span+span,#rotulo .lista span+span{visibility:hidden}#rotulo .lista{font:400 25px/1.5 var(--serif);margin:18px 0 0;padding:0;list-style:none}#rotulo .lista li+li{margin-top:6px}#rotulo .lista a{color:var(--blanco);text-underline-offset:5px;pointer-events:none;text-decoration:underline 1px}#rotulo .lista a.listo{pointer-events:auto}#rotulo .lista a:hover,#rotulo .lista a:focus-visible{outline:none;text-decoration-thickness:3px}#rotulo .sr{clip:rect(0 0 0 0);width:1px;height:1px;margin:0;position:absolute;overflow:hidden}@media (width<=700px){#rotulo .cuerpo{font-size:22px}#rotulo .lista{font-size:20px}}#rotulo .lista a{transition:opacity .28s}#rotulo .lista.abierta a:not(.activo){opacity:.32}#rotulo.saliendo #articulo{opacity:0;transition:opacity .22s}@media (prefers-reduced-motion:reduce){#rotulo .lista a,#rotulo.saliendo #articulo{transition:none}}.tablero-vivo #articulo{box-sizing:border-box;pointer-events:auto;display:none;position:absolute;top:0}.tablero-vivo #rotulo.leyendo #articulo{display:block}#articulo{color:var(--blanco);font:400 22px/1.65 var(--serif)}#articulo .volver{display:none}#rotulo.angosto.leyendo>canvas,#rotulo.angosto.leyendo>.cuerpo,#rotulo.angosto.leyendo>.lista{visibility:hidden}#rotulo.angosto #articulo .volver{display:inline-block}#articulo .col{padding-bottom:96px}#articulo button.volver{cursor:pointer;background:0 0;border:0;margin:0 0 14px;padding:0;line-height:0}#articulo .volver canvas{display:block}#articulo h1{margin:0 0 18px;font-size:36px;font-weight:600;line-height:1.25}.tablero-vivo #articulo h1 span+span,#articulo .texto .falta,#articulo .texto .espera{visibility:hidden}#articulo h2{margin:40px 0 12px;font-size:22px;font-weight:600;line-height:1.3}#articulo h3,#articulo h4{margin:32px 0 10px;font-size:19px;font-weight:600;line-height:1.35}#articulo p,#articulo ul,#articulo ol{margin:0 0 18px}#articulo a,#articulo a:hover{color:inherit;text-underline-offset:4px;text-decoration-color:currentColor}#articulo blockquote{border-left:3px solid var(--blanco);margin:28px 0;padding-left:20px}#articulo img{filter:grayscale();max-width:100%;height:auto;margin:32px 0;display:block}#articulo code{font-family:JetBrains Mono,ui-monospace,monospace;font-size:.82em}#articulo pre{overflow-x:auto}@media (width<=700px){#articulo{font-size:19px}}#piezas{flex-wrap:wrap;gap:8px;display:flex;position:fixed;top:16px;left:16px}#piezas:not(:focus-within){clip:rect(0 0 0 0);width:1px;height:1px;overflow:hidden}#piezas button{border:1px solid var(--blanco);background:var(--negro);color:var(--blanco);font:400 17px/1.4 var(--serif);cursor:pointer;padding:6px 12px}#rotulo :focus-visible,#piezas :focus-visible{outline:2px solid var(--blanco);outline-offset:3px}
-</style><link rel="stylesheet" href="sketch.css"></head><body class="tejido"><!-- se marca antes de pintar; si la escena no puede armarse (sin WebGL), el script la quita y queda el texto plano --><script>document.documentElement.classList.add("tablero-vivo");</script><div class="tablero" data-inicio="/en/" data-titulo="Yugal Sunil Patil — student &amp; builder" data-pista="Drag to move around" data-pista-volver="Lift it to go back"><canvas id="c" aria-hidden="true"></canvas><canvas id="hud" aria-hidden="true"></canvas><div id="rotulo"><canvas aria-hidden="true"></canvas><p class="cuerpo"><span></span><span></span></p><ul class="lista"></ul><p class="sr" aria-live="polite"></p><article id="articulo"><div class="col"><button class="volver" type="button" aria-label="Back"><canvas></canvas></button><h1><span></span><span></span></h1><div class="texto"></div></div></article></div><!-- teclado: las seis piezas, ocultas hasta que reciben foco --><nav id="piezas" class="piezas" aria-label="Sections"><button type="button" data-pieza="king">About me</button><button type="button" data-pieza="bishop">Screech</button><button type="button" data-pieza="queen">Socials</button><button type="button" data-pieza="rook">VisionVault</button><button type="button" data-pieza="knight">NEBULITH</button><button type="button" data-pieza="pawn">AscentOptima</button></nav><div class="secciones"><h1 class="sr-only">Yugal Sunil Patil</h1><section data-pieza="king"><h2>About me</h2><p>I’m Yugal, a second-year BTech Computer Science student. I make software to explore ideas, solve small problems, and learn by building.</p></section><section data-pieza="bishop"><h2>Screech</h2><p>A sound transfer terminal for sending small files air-gapped, using the audio.</p><ul><li><a href="https://yugal-07.github.io/Screech/" target="_blank" rel="noopener noreferrer">Open the app ↗</a></li><li><a href="https://github.com/yugal-07/Screech" target="_blank" rel="noopener noreferrer">Source ↗</a></li></ul></section><section data-pieza="queen"><h2>Socials</h2><p>Open to conversations about projects, internships, and good problems to learn from. Reach me at the links below.</p><ul><li><a href="mailto:patilyugal2007@gmail.com">patilyugal2007@gmail.com</a></li><li><a href="https://github.com/yugal-07" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li></ul></section><section data-pieza="rook"><h2>VisionVault</h2><p>A local-first photo library for finding images by face, built to keep your library and face data on your own machine.</p><ul><li><a href="https://github.com/yugal-07/VisionVault" target="_blank" rel="noopener noreferrer">Source ↗</a></li></ul></section><section data-pieza="knight"><h2>NEBULITH</h2><p>An interactive planetary explorer growing into a research workspace for comparing Earth locations with the Moon and Mars.</p><ul><li><a href="https://nebulith.netlify.app/" target="_blank" rel="noopener noreferrer">Live project ↗</a></li><li><a href="https://github.com/yugal-07/NEBULITH" target="_blank" rel="noopener noreferrer">Source ↗</a></li></ul></section><section data-pieza="pawn"><h2>AscentOptima</h2><p>A campus elevator simulation for exploring dispatch strategies, demand spikes, and what-if scenarios.</p><ul><li><a href="https://github.com/udbhav-metla/AscentOptima" target="_blank" rel="noopener noreferrer">Source ↗</a></li></ul></section></div></div><script type="module" src="../_astro/Tablero.astro_astro_type_script_index_0_lang.CPg5lz4Z.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Yugal Sunil Patil is a second-year BTech Computer Science student building thoughtful software and interactive systems.">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+
+  <title>Yugal Sunil Patil — student &amp; builder</title>
+
+  <!-- Favicon: now loaded from a separate SVG file (was embedded inline before) -->
+  <link rel="icon" type="image/svg+xml" href="../assets/sketch/favicon.svg">
+
+  <!-- Shared site stylesheet (generated by Astro) -->
+  <link rel="stylesheet" href="../_astro/BaseLayout.Dgnv3QDf.css">
+
+  <style>
+    /* =====================================================
+       Spanish -> English cheat sheet for the class/id names
+       tablero  = board          rotulo   = label / title area
+       articulo = article        cuerpo   = body text
+       lista    = list           volver   = go back
+       piezas   = (chess) pieces secciones = sections
+       angosto  = narrow         leyendo  = reading
+       saliendo = leaving        listo    = ready
+       activo   = active         abierta  = open
+       negro    = black          blanco   = white
+       ===================================================== */
+
+    /* Main wrapper: defines the two colours used everywhere */
+    .tablero {
+      --negro: #171a19;   /* dark background */
+      --blanco: #e8e7e2;  /* off-white text */
+      color: var(--blanco);
+    }
+
+    /* ---------- FALLBACK MODE (no WebGL / no JS scene) ----------
+       When the 3D scene is NOT running, show plain readable text */
+    html:not(.tablero-vivo) .tablero {
+      box-sizing: content-box;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 48px 20px 96px;
+    }
+
+    /* In fallback mode, hide all the canvas/scene elements */
+    html:not(.tablero-vivo) .tablero :is(
+      #c,
+      #hud,
+      #piezas,
+      #rotulo > :not(#articulo),
+      #articulo:not([data-ruta]),
+      .volver
+    ) {
+      display: none;
+    }
+
+    html:not(.tablero-vivo) .secciones h2 {
+      margin: 48px 0 12px;
+      font-size: 28px;
+    }
+
+    /* In live (3D) mode, hide the plain-text sections */
+    html.tablero-vivo .secciones {
+      display: none;
+    }
+
+    /* Dark page background */
+    html:has(.tablero),
+    html body:has(.tablero) {
+      background: #171a19;
+    }
+
+    /* Live mode: no scrolling, no bounce effect, full height */
+    html.tablero-vivo,
+    html.tablero-vivo body {
+      overscroll-behavior: none;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    /* ---------- THE 3D CANVAS ---------- */
+    #c {
+      width: 100vw;
+      height: 100dvh;
+      cursor: pointer;
+      display: block;
+    }
+
+    /* Heads-up display layer (overlay canvas) */
+    #hud {
+      pointer-events: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+    }
+
+    /* ---------- LABEL / TITLE AREA ---------- */
+    .tablero-vivo #rotulo {
+      pointer-events: none;
+      line-height: 0;
+      position: fixed;
+      top: 0;
+      left: 0;
+    }
+
+    /* Canvas inside the label is revealed gradually (clip-path animation) */
+    #rotulo > canvas {
+      clip-path: inset(0 100% 0 0);
+      display: block;
+    }
+
+    /* Body paragraph */
+    #rotulo .cuerpo {
+      font: 400 27px/1.6 var(--serif);
+      color: var(--blanco);
+      margin: 14px 0 0;
+    }
+
+    /* Second span (and later ones) start hidden */
+    #rotulo .cuerpo span + span,
+    #rotulo .lista span + span {
+      visibility: hidden;
+    }
+
+    /* Link list */
+    #rotulo .lista {
+      font: 400 25px/1.5 var(--serif);
+      margin: 18px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    #rotulo .lista li + li {
+      margin-top: 6px;
+    }
+
+    #rotulo .lista a {
+      color: var(--blanco);
+      text-underline-offset: 5px;
+      pointer-events: none;                 /* not clickable until ready */
+      text-decoration: underline 1px;
+    }
+
+    #rotulo .lista a.listo {
+      pointer-events: auto;                 /* clickable once "ready" */
+    }
+
+    #rotulo .lista a:hover,
+    #rotulo .lista a:focus-visible {
+      outline: none;
+      text-decoration-thickness: 3px;       /* thicker underline on hover */
+    }
+
+    /* "sr" = screen-reader-only text (invisible but readable by assistive tech) */
+    #rotulo .sr {
+      clip: rect(0 0 0 0);
+      width: 1px;
+      height: 1px;
+      margin: 0;
+      position: absolute;
+      overflow: hidden;
+    }
+
+    /* Smaller text on phones */
+    @media (width <= 700px) {
+      #rotulo .cuerpo { font-size: 22px; }
+      #rotulo .lista  { font-size: 20px; }
+    }
+
+    /* Link fade effect */
+    #rotulo .lista a {
+      transition: opacity .28s;
+    }
+
+    /* When the list is open, dim every link except the active one */
+    #rotulo .lista.abierta a:not(.activo) {
+      opacity: .32;
+    }
+
+    /* Article fades out when leaving */
+    #rotulo.saliendo #articulo {
+      opacity: 0;
+      transition: opacity .22s;
+    }
+
+    /* Respect users who prefer no animation */
+    @media (prefers-reduced-motion: reduce) {
+      #rotulo .lista a,
+      #rotulo.saliendo #articulo {
+        transition: none;
+      }
+    }
+
+    /* ---------- ARTICLE (the page content that opens) ---------- */
+    .tablero-vivo #articulo {
+      box-sizing: border-box;
+      pointer-events: auto;
+      display: none;                        /* hidden until reading */
+      position: absolute;
+      top: 0;
+    }
+
+    .tablero-vivo #rotulo.leyendo #articulo {
+      display: block;                       /* shown while reading */
+    }
+
+    #articulo {
+      color: var(--blanco);
+      font: 400 22px/1.65 var(--serif);
+    }
+
+    #articulo .volver {
+      display: none;
+    }
+
+    /* On narrow screens, hide the other content while reading an article */
+    #rotulo.angosto.leyendo > canvas,
+    #rotulo.angosto.leyendo > .cuerpo,
+    #rotulo.angosto.leyendo > .lista {
+      visibility: hidden;
+    }
+
+    /* On narrow screens, show the Back button */
+    #rotulo.angosto #articulo .volver {
+      display: inline-block;
+    }
+
+    #articulo .col {
+      padding-bottom: 96px;
+    }
+
+    /* Back button (drawn with a canvas, so no default button styling) */
+    #articulo button.volver {
+      cursor: pointer;
+      background: 0 0;
+      border: 0;
+      margin: 0 0 14px;
+      padding: 0;
+      line-height: 0;
+    }
+
+    #articulo .volver canvas {
+      display: block;
+    }
+
+    /* Headings */
+    #articulo h1 {
+      margin: 0 0 18px;
+      font-size: 36px;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .tablero-vivo #articulo h1 span + span,
+    #articulo .texto .falta,
+    #articulo .texto .espera {
+      visibility: hidden;
+    }
+
+    #articulo h2 {
+      margin: 40px 0 12px;
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    #articulo h3,
+    #articulo h4 {
+      margin: 32px 0 10px;
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    /* Paragraphs and lists */
+    #articulo p,
+    #articulo ul,
+    #articulo ol {
+      margin: 0 0 18px;
+    }
+
+    /* Links keep the text colour and are underlined */
+    #articulo a,
+    #articulo a:hover {
+      color: inherit;
+      text-underline-offset: 4px;
+      text-decoration-color: currentColor;
+    }
+
+    #articulo blockquote {
+      border-left: 3px solid var(--blanco);
+      margin: 28px 0;
+      padding-left: 20px;
+    }
+
+    /* Images are turned black-and-white */
+    #articulo img {
+      filter: grayscale();
+      max-width: 100%;
+      height: auto;
+      margin: 32px 0;
+      display: block;
+    }
+
+    #articulo code {
+      font-family: JetBrains Mono, ui-monospace, monospace;
+      font-size: .82em;
+    }
+
+    #articulo pre {
+      overflow-x: auto;
+    }
+
+    @media (width <= 700px) {
+      #articulo { font-size: 19px; }
+    }
+
+    /* ---------- KEYBOARD NAVIGATION BUTTONS ---------- */
+    #piezas {
+      flex-wrap: wrap;
+      gap: 8px;
+      display: flex;
+      position: fixed;
+      top: 16px;
+      left: 16px;
+    }
+
+    /* Invisible until a button receives keyboard focus */
+    #piezas:not(:focus-within) {
+      clip: rect(0 0 0 0);
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    #piezas button {
+      border: 1px solid var(--blanco);
+      background: var(--negro);
+      color: var(--blanco);
+      font: 400 17px/1.4 var(--serif);
+      cursor: pointer;
+      padding: 6px 12px;
+    }
+
+    /* Visible focus ring for accessibility */
+    #rotulo :focus-visible,
+    #piezas :focus-visible {
+      outline: 2px solid var(--blanco);
+      outline-offset: 3px;
+    }
+  </style>
+
+  <!-- NEW: an extra stylesheet for the "sketch" look.
+       It loads AFTER the styles above, so its rules override them.
+       This is the file to edit if you want to change the visual style. -->
+  <link rel="stylesheet" href="sketch.css">
+</head>
+
+<body class="tejido">
+
+  <!-- Marks the page as "live 3D mode" before first paint.
+       If the scene can't start (no WebGL), the main script removes this class
+       and the plain-text fallback is shown instead. -->
+  <script>
+    document.documentElement.classList.add("tablero-vivo");
+  </script>
+
+  <!-- Main wrapper. The data-* attributes are read by the JavaScript. -->
+  <div class="tablero"
+       data-inicio="/en/"
+       data-titulo="Yugal Sunil Patil — student &amp; builder"
+       data-pista="Drag to move around"
+       data-pista-volver="Lift it to go back">
+
+    <!-- Canvas where the 3D chess scene is drawn -->
+    <canvas id="c" aria-hidden="true"></canvas>
+
+    <!-- Overlay canvas for on-screen hints -->
+    <canvas id="hud" aria-hidden="true"></canvas>
+
+    <!-- Label area: title, text, links, and the article panel -->
+    <div id="rotulo">
+      <canvas aria-hidden="true"></canvas>
+
+      <p class="cuerpo">
+        <span></span>
+        <span></span>
+      </p>
+
+      <ul class="lista"></ul>
+
+      <!-- Screen-reader announcements -->
+      <p class="sr" aria-live="polite"></p>
+
+      <!-- The article that opens when you click a piece -->
+      <article id="articulo">
+        <div class="col">
+          <button class="volver" type="button" aria-label="Back">
+            <canvas></canvas>
+          </button>
+
+          <h1>
+            <span></span>
+            <span></span>
+          </h1>
+
+          <div class="texto"></div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Keyboard access: seven buttons (one per piece), hidden until focused -->
+    <nav id="piezas" class="piezas" aria-label="Sections">
+      <button type="button" data-pieza="king">About me</button>
+      <button type="button" data-pieza="bishop">Screech</button>
+      <button type="button" data-pieza="queen">Socials</button>
+      <button type="button" data-pieza="rook">VisionVault</button>
+      <button type="button" data-pieza="knight">NEBULITH</button>
+      <button type="button" data-pieza="pawn">AscentOptima</button>
+      <!-- NEW: second pawn -->
+      <button type="button" data-pieza="pawn2">ZYN</button>
+    </nav>
+
+    <!-- Plain-text version of the content (shown only when the 3D scene is off) -->
+    <div class="secciones">
+      <h1 class="sr-only">Yugal Sunil Patil</h1>
+
+      <!-- King = About me -->
+      <section data-pieza="king">
+        <h2>About me</h2>
+        <p>I’m Yugal, a second-year BTech Computer Science student. I make software to explore ideas, solve small problems, and learn by building.</p>
+      </section>
+
+      <!-- Bishop = Screech project -->
+      <section data-pieza="bishop">
+        <h2>Screech</h2>
+        <p>A sound transfer terminal for sending small files air-gapped, using the audio.</p>
+        <ul>
+          <li><a href="https://yugal-07.github.io/Screech/" target="_blank" rel="noopener noreferrer">Open the app ↗</a></li>
+          <li><a href="https://github.com/yugal-07/Screech" target="_blank" rel="noopener noreferrer">Source ↗</a></li>
+        </ul>
+      </section>
+
+      <!-- Queen = Socials / contact -->
+      <section data-pieza="queen">
+        <h2>Socials</h2>
+        <p>Open to conversations about projects, internships, and good problems to learn from. Reach me at the links below.</p>
+        <ul>
+          <li><a href="mailto:patilyugal2007@gmail.com">patilyugal2007@gmail.com</a></li>
+          <li><a href="https://github.com/yugal-07" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+        </ul>
+      </section>
+
+      <!-- Rook = VisionVault project -->
+      <section data-pieza="rook">
+        <h2>VisionVault</h2>
+        <p>A local-first photo library for finding images by face, built to keep your library and face data on your own machine.</p>
+        <ul>
+          <li><a href="https://github.com/yugal-07/VisionVault" target="_blank" rel="noopener noreferrer">Source ↗</a></li>
+        </ul>
+      </section>
+
+      <!-- Knight = NEBULITH project -->
+      <section data-pieza="knight">
+        <h2>NEBULITH</h2>
+        <p>An interactive planetary explorer growing into a research workspace for comparing Earth locations with the Moon and Mars.</p>
+        <ul>
+          <li><a href="https://nebulith.netlify.app/" target="_blank" rel="noopener noreferrer">Live project ↗</a></li>
+          <li><a href="https://github.com/yugal-07/NEBULITH" target="_blank" rel="noopener noreferrer">Source ↗</a></li>
+        </ul>
+      </section>
+
+      <!-- Pawn = AscentOptima project (source link now on your own GitHub) -->
+      <section data-pieza="pawn">
+        <h2>AscentOptima</h2>
+        <p>A campus elevator simulation for exploring dispatch strategies, demand spikes, and what-if scenarios.</p>
+        <ul>
+          <li><a href="https://github.com/yugal-07/AscentOptima" target="_blank" rel="noopener noreferrer">Source ↗</a></li>
+        </ul>
+      </section>
+
+      <!-- NEW: Second pawn = ZYN project -->
+      <section data-pieza="pawn2">
+        <h2>ZYN</h2>
+        <p>A tiny Unix shell written in C: it prints a ZYN &gt; prompt, reads a line, and runs the command in a child process.</p>
+        <ul>
+          <li><a href="https://github.com/yugal-07/ZYN" target="_blank" rel="noopener noreferrer">Source ↗</a></li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <!-- The script that builds and runs the 3D chess scene -->
+  <script type="module" src="../_astro/Tablero.astro_astro_type_script_index_0_lang.CPg5lz4Z.js"></script>
+</body>
+
+</html>
