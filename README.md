@@ -12,7 +12,7 @@ back. If WebGL is unavailable, the same notes fall back to plain text.
 From this folder, start a local server:
 
 ```bash
-python3 -m http.server 8123
+python3 -m http.server 8000
 ```
 
-Open [http://localhost:8123](http://localhost:8123) in a browser.
+Open [http://localhost:8000](http://localhost:8000) in a browser.
