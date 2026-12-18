@@ -1,4 +1,4 @@
-/* Playful extras: piece-discovery tracker, keyboard shortcuts (1-7, R),
+/* Playful extras: piece-discovery tracker, keyboard shortcuts (1-8, R),
    and chalk-confetti bursts. Self-contained on purpose:
    it only uses the existing nav buttons, sections and #rotulo .sr live
    region, so the 3D core in _astro/ does not need to change. */
@@ -146,7 +146,7 @@
     }).observe(sr, { childList: true, characterData: true, subtree: true });
   }
 
-  // --- shortcuts: 1-7 jump to a piece, R surprises ---
+  // --- shortcuts: 1-8 jump to a piece, R surprises ---
   addEventListener('keydown', e => {
     if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.target.closest?.('input, textarea, select, [contenteditable]')) return;

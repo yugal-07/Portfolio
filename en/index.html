@@ -4,7 +4,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Yugal Sunil Patil is a second-year BTech Computer Science student building thoughtful software and interactive systems.">
+  <meta name="description"
+    content="Yugal Sunil Patil is a second-year BTech Computer Science student building thoughtful software and interactive systems.">
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 
   <title>Yugal Sunil Patil — student &amp; builder</title>
@@ -30,8 +31,10 @@
 
     /* Main wrapper: defines the two colours used everywhere */
     .tablero {
-      --negro: #171a19;   /* dark background */
-      --blanco: #e8e7e2;  /* off-white text */
+      --negro: #171a19;
+      /* dark background */
+      --blanco: #e8e7e2;
+      /* off-white text */
       color: var(--blanco);
     }
 
@@ -45,14 +48,12 @@
     }
 
     /* In fallback mode, hide all the canvas/scene elements */
-    html:not(.tablero-vivo) .tablero :is(
-      #c,
+    html:not(.tablero-vivo) .tablero :is(#c,
       #hud,
       #piezas,
       #rotulo > :not(#articulo),
       #articulo:not([data-ruta]),
-      .volver
-    ) {
+      .volver) {
       display: none;
     }
 
@@ -106,7 +107,7 @@
     }
 
     /* Canvas inside the label is revealed gradually (clip-path animation) */
-    #rotulo > canvas {
+    #rotulo>canvas {
       clip-path: inset(0 100% 0 0);
       display: block;
     }
@@ -119,8 +120,8 @@
     }
 
     /* Second span (and later ones) start hidden */
-    #rotulo .cuerpo span + span,
-    #rotulo .lista span + span {
+    #rotulo .cuerpo span+span,
+    #rotulo .lista span+span {
       visibility: hidden;
     }
 
@@ -132,25 +133,28 @@
       list-style: none;
     }
 
-    #rotulo .lista li + li {
+    #rotulo .lista li+li {
       margin-top: 6px;
     }
 
     #rotulo .lista a {
       color: var(--blanco);
       text-underline-offset: 5px;
-      pointer-events: none;                 /* not clickable until ready */
+      pointer-events: none;
+      /* not clickable until ready */
       text-decoration: underline 1px;
     }
 
     #rotulo .lista a.listo {
-      pointer-events: auto;                 /* clickable once "ready" */
+      pointer-events: auto;
+      /* clickable once "ready" */
     }
 
     #rotulo .lista a:hover,
     #rotulo .lista a:focus-visible {
       outline: none;
-      text-decoration-thickness: 3px;       /* thicker underline on hover */
+      text-decoration-thickness: 3px;
+      /* thicker underline on hover */
     }
 
     /* "sr" = screen-reader-only text (invisible but readable by assistive tech) */
@@ -164,9 +168,14 @@
     }
 
     /* Smaller text on phones */
-    @media (width <= 700px) {
-      #rotulo .cuerpo { font-size: 22px; }
-      #rotulo .lista  { font-size: 20px; }
+    @media (width <=700px) {
+      #rotulo .cuerpo {
+        font-size: 22px;
+      }
+
+      #rotulo .lista {
+        font-size: 20px;
+      }
     }
 
     /* Link fade effect */
@@ -187,6 +196,7 @@
 
     /* Respect users who prefer no animation */
     @media (prefers-reduced-motion: reduce) {
+
       #rotulo .lista a,
       #rotulo.saliendo #articulo {
         transition: none;
@@ -197,13 +207,15 @@
     .tablero-vivo #articulo {
       box-sizing: border-box;
       pointer-events: auto;
-      display: none;                        /* hidden until reading */
+      display: none;
+      /* hidden until reading */
       position: absolute;
       top: 0;
     }
 
     .tablero-vivo #rotulo.leyendo #articulo {
-      display: block;                       /* shown while reading */
+      display: block;
+      /* shown while reading */
     }
 
     #articulo {
@@ -216,9 +228,9 @@
     }
 
     /* On narrow screens, hide the other content while reading an article */
-    #rotulo.angosto.leyendo > canvas,
-    #rotulo.angosto.leyendo > .cuerpo,
-    #rotulo.angosto.leyendo > .lista {
+    #rotulo.angosto.leyendo>canvas,
+    #rotulo.angosto.leyendo>.cuerpo,
+    #rotulo.angosto.leyendo>.lista {
       visibility: hidden;
     }
 
@@ -253,7 +265,7 @@
       line-height: 1.25;
     }
 
-    .tablero-vivo #articulo h1 span + span,
+    .tablero-vivo #articulo h1 span+span,
     #articulo .texto .falta,
     #articulo .texto .espera {
       visibility: hidden;
@@ -313,8 +325,10 @@
       overflow-x: auto;
     }
 
-    @media (width <= 700px) {
-      #articulo { font-size: 19px; }
+    @media (width <=700px) {
+      #articulo {
+        font-size: 19px;
+      }
     }
 
     /* ---------- KEYBOARD NAVIGATION BUTTONS ---------- */
@@ -368,11 +382,8 @@
   </script>
 
   <!-- Main wrapper. The data-* attributes are read by the JavaScript. -->
-  <div class="tablero"
-       data-inicio="/en/"
-       data-titulo="Yugal Sunil Patil — student &amp; builder"
-       data-pista="Drag to move around"
-       data-pista-volver="Lift it to go back">
+  <div class="tablero" data-inicio="/en/" data-titulo="Yugal Sunil Patil — student &amp; builder"
+    data-pista="Drag to move around" data-pista-volver="Lift it to go back">
 
     <!-- Canvas where the 3D chess scene is drawn -->
     <canvas id="c" aria-hidden="true"></canvas>
@@ -411,7 +422,7 @@
       </article>
     </div>
 
-    <!-- Keyboard access: seven buttons (one per piece), hidden until focused -->
+    <!-- Keyboard access: eight buttons (one per piece), hidden until focused -->
     <nav id="piezas" class="piezas" aria-label="Sections">
       <button type="button" data-pieza="king">About me</button>
       <button type="button" data-pieza="bishop">Screech</button>
@@ -421,6 +432,8 @@
       <button type="button" data-pieza="pawn">AscentOptima</button>
       <!-- NEW: second pawn -->
       <button type="button" data-pieza="pawn2">LazyGBA</button>
+      <!-- NEW: black bishop -->
+      <button type="button" data-pieza="pawn3">NeuroNest</button>
     </nav>
 
     <!-- Plain-text version of the content (shown only when the 3D scene is off) -->
@@ -430,7 +443,8 @@
       <!-- King = About me -->
       <section data-pieza="king">
         <h2>About me</h2>
-        <p>I’m Yugal, a second-year BTech Computer Science student. I make software to explore ideas, solve small problems, and learn by building.</p>
+        <p>I’m Yugal, a second-year BTech Computer Science student. I make software to explore ideas, solve small
+          problems, and learn by building.</p>
       </section>
 
       <!-- Bishop = Screech project -->
@@ -438,7 +452,8 @@
         <h2>Screech</h2>
         <p>A sound transfer terminal for sending small files air-gapped, using the audio.</p>
         <ul>
-          <li><a href="https://yugal-07.github.io/Screech/" target="_blank" rel="noopener noreferrer">Open the app ↗</a></li>
+          <li><a href="https://yugal-07.github.io/Screech/" target="_blank" rel="noopener noreferrer">Open the app ↗</a>
+          </li>
           <li><a href="https://github.com/yugal-07/Screech" target="_blank" rel="noopener noreferrer">Source ↗</a></li>
         </ul>
       </section>
@@ -446,7 +461,8 @@
       <!-- Queen = Socials / contact -->
       <section data-pieza="queen">
         <h2>Socials</h2>
-        <p>Open to conversations about projects, internships, and good problems to learn from. Reach me at the links below.</p>
+        <p>Open to conversations about projects, internships, and good problems to learn from. Reach me at the links
+          below.</p>
         <ul>
           <li><a href="mailto:patilyugal2007@gmail.com">patilyugal2007@gmail.com</a></li>
           <li><a href="https://github.com/yugal-07" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
@@ -456,16 +472,19 @@
       <!-- Rook = VisionVault project -->
       <section data-pieza="rook">
         <h2>VisionVault</h2>
-        <p>A local-first photo library for finding images by face, built to keep your library and face data on your own machine.</p>
+        <p>A local-first photo library for finding images by face, built to keep your library and face data on your own
+          machine.</p>
         <ul>
-          <li><a href="https://github.com/yugal-07/VisionVault" target="_blank" rel="noopener noreferrer">Source ↗</a></li>
+          <li><a href="https://github.com/yugal-07/VisionVault" target="_blank" rel="noopener noreferrer">Source ↗</a>
+          </li>
         </ul>
       </section>
 
       <!-- Knight = NEBULITH project -->
       <section data-pieza="knight">
         <h2>NEBULITH</h2>
-        <p>An interactive planetary explorer growing into a research workspace for comparing Earth locations with the Moon and Mars.</p>
+        <p>An interactive planetary explorer growing into a research workspace for comparing Earth locations with the
+          Moon and Mars.</p>
         <ul>
           <li><a href="https://nebulith.netlify.app/" target="_blank" rel="noopener noreferrer">Live project ↗</a></li>
           <li><a href="https://github.com/yugal-07/NEBULITH" target="_blank" rel="noopener noreferrer">Source ↗</a></li>
@@ -477,7 +496,10 @@
         <h2>AscentOptima</h2>
         <p>A campus elevator simulation for exploring dispatch strategies, demand spikes, and what-if scenarios.</p>
         <ul>
-          <li><a href="https://github.com/yugal-07/AscentOptima" target="_blank" rel="noopener noreferrer">Source ↗</a></li>
+          <li><a href="https://yugal-07.github.io/AscentOptima/" target="_blank" rel="noopener noreferrer">Live project
+              ↗</a></li>
+          <li><a href="https://github.com/yugal-07/AscentOptima" target="_blank" rel="noopener noreferrer">Source ↗</a>
+          </li>
         </ul>
       </section>
 
@@ -485,6 +507,17 @@
       <section data-pieza="pawn2">
         <h2>LazyGBA</h2>
         <p>COMING SOON...</p>
+      </section>
+
+      <!-- NEW: Black bishop = NeuroNest project -->
+      <section data-pieza="pawn3">
+        <h2>NeuroNest</h2>
+        <p>An autism awareness and early-screening platform for caregivers, with M-CHAT-R and CAST screening, a clear
+          results dashboard, and Nia, a supportive AI chatbot.</p>
+        <ul>
+          <li><a href="https://neuronest-axfp.onrender.com/" target="_blank" rel="noopener noreferrer">Live project
+              ↗</a></li>
+        </ul>
       </section>
     </div>
   </div>

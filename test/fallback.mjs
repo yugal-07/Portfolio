@@ -26,7 +26,7 @@ const checks = [
   ['coloso card keeps its red tint', js.includes('mix(c / max(m, 1e-3), RED, 0.40)')],
   ['canvas labels use handwriting fonts', js.includes('"Patrick Hand"') && js.includes('Caveat')],
   ['extras script is linked', html.includes('<script src="extras.js"></script>')],
-  ['seven pieces wired (nav + sections)', (html.match(/data-pieza="/g) || []).length === 14 && js.includes('pawn2')],
+  ['eight pieces wired (nav + sections)', (html.match(/data-pieza="/g) || []).length === 16 && js.includes('pawn2') && js.includes('pawn3')],
   ['extras tracks discovery without touching the core', extras.includes('MutationObserver') && extras.includes('localStorage') && extras.includes('Pieces found') && !extras.includes('extras-btn') && html.includes('class="sr"') && html.includes('id="piezas"')],
 ];
 
